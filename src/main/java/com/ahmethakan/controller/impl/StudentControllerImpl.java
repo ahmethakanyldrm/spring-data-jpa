@@ -5,6 +5,7 @@ import com.ahmethakan.dto.DtoStudent;
 import com.ahmethakan.dto.DtoStudentIU;
 import com.ahmethakan.entities.Student;
 import com.ahmethakan.services.IStudentService;
+import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
@@ -20,7 +21,7 @@ public class StudentControllerImpl implements IStudentController {
     // DTO kullanılır
     @PostMapping(path = "/save")
     @Override
-    public DtoStudent saveStudent(@RequestBody DtoStudentIU dtoStudentIU) {
+    public DtoStudent saveStudent(@RequestBody @Valid DtoStudentIU dtoStudentIU) {
         return studentService.saveStudent(dtoStudentIU);
     }
 
@@ -44,7 +45,7 @@ public class StudentControllerImpl implements IStudentController {
 
     @PutMapping(path = "/update/{id}")
     @Override
-    public DtoStudent updateStudent(@PathVariable(name = "id") Integer id, @RequestBody DtoStudentIU dtoStudentIU) {
+    public DtoStudent updateStudent(@PathVariable(name = "id") Integer id, @RequestBody @Valid DtoStudentIU dtoStudentIU) {
         return studentService.updateStudent(id, dtoStudentIU);
     }
 
